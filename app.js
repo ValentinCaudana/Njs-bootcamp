@@ -1,9 +1,23 @@
 const http = require('http');
 
-const routes = require('./routes')
+const express = require('express');
 
-console.log(routes.someText)
+const app = express();
 
-const server = http.createServer(routes.handler) 
+app.use( '/', (req, res, next) => {
+    console.log('This always runs!');
+    next();
+});
 
-server.listen(3000);
+app.use("/add-product", (req, res, next) => {
+    console.log("In the middleware!");
+    res.send('<h1>The "Add Product" Page</h1>');
+    next();
+});
+
+app.use("/", (req, res, next) => {
+    console.log(" In another Middleware!");
+    res.send("<h1>Hello from Express!</h1>");
+});
+
+app.listen(3000);
